@@ -155,7 +155,6 @@ tasks
 
 Backend:
 ```
-NODE_ENV=production
 DATABASE_URL=<from Railway PostgreSQL>
 JWT_SECRET=<generate strong secret>
 CORS_ORIGIN=<frontend URL>

@@ -1,4 +1,6 @@
 import axios from 'axios';
+console.log("LOCAL ENV:", import.meta.env.VITE_API_URI);
+
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URI + '/api',
