@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#0a0a0a] text-neutral-200 min-h-screen font-sans selection:bg-neutral-800;
+  }
+
+  /* Fix for dropdown menus to prevent white background on options */
+  select {
+    @apply appearance-none bg-neutral-900 border border-neutral-800 text-neutral-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-1 focus:ring-white/20;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23a3a3a3' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+  }
+  
+  select option {
+    @apply bg-neutral-900 text-neutral-200;
+  }
+
+  /* Date inputs */
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.5;
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply px-4 py-2 rounded-md font-medium transition-all duration-200 flex items-center justify-center gap-2 outline-none disabled:opacity-50 disabled:cursor-not-allowed text-sm;
+  }
+
+  .btn-primary {
+    @apply bg-white text-black hover:bg-neutral-200 shadow-sm focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a];
+  }
+
+  .btn-secondary {
+    @apply bg-transparent text-neutral-300 border border-neutral-800 hover:bg-neutral-800/50 hover:text-white focus-visible:ring-2 focus-visible:ring-neutral-700;
+  }
+
+  .btn-danger {
+    @apply bg-transparent text-red-500 border border-red-500/20 hover:bg-red-500/10 hover:border-red-500/30;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs rounded-md;
+  }
+
+  /* Form Elements */
+  .input {
+    @apply w-full px-3 py-2 bg-neutral-900/50 border border-neutral-800 rounded-md text-neutral-200 placeholder-neutral-500 focus:outline-none focus:border-neutral-600 focus:ring-1 focus:ring-neutral-600 transition-colors text-sm;
+  }
+
+  /* Containers */
+  .card {
+    @apply bg-neutral-900/30 border border-neutral-800/80 rounded-lg p-6 relative overflow-hidden;
+  }
+
+  /* Badges */
+  .badge {
+    @apply px-2 py-0.5 text-xs font-medium rounded-full border bg-transparent;
+  }
+
+  .badge-todo {
+    @apply text-neutral-400 border-neutral-800;
+  }
+
+  .badge-in-progress {
+    @apply text-blue-400 border-blue-900/30 bg-blue-500/10;
+  }
+
+  .badge-done {
+    @apply text-emerald-400 border-emerald-900/30 bg-emerald-500/10;
+  }
+
+  .badge-overdue {
+    @apply text-red-400 border-red-900/30 bg-red-500/10;
+  }
+}
+
+/* Minimal Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-neutral-800 rounded-full hover:bg-neutral-700;
+}
