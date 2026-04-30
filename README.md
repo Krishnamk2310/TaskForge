@@ -150,32 +150,6 @@ tasks
 | `NODE_ENV` | `development` or `production` | No |
 | `CORS_ORIGIN` | Frontend URL for CORS | No (default: http://localhost:5173) |
 
-## Deployment
-
-### Railway Setup
-
-1. **Create Railway project**
-   - Go to https://railway.app
-   - Create new project
-
-2. **Add PostgreSQL plugin**
-
-3. **Deploy Backend**
-   - Connect your GitHub repo
-   - Set root directory to `backend`
-   - Add environment variables
-   - Deploy
-
-4. **Deploy Frontend** (Option A: Separate service)
-   - Add another service
-   - Set root directory to `frontend`
-   - Set VITE_API_URL to your backend URL
-   - Deploy
-
-   **Option B: Serve from backend** (simpler)
-   - Build frontend: `npm run build` in frontend/
-   - Copy `dist/` to backend's `public/`
-   - Add static middleware to Express
 
 **Production environment variables:**
 
